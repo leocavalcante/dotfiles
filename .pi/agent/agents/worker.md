@@ -1,7 +1,7 @@
 ---
 name: worker
-description: General-purpose worker for delegated tasks, using GPT-6 Luna with max thinking and an isolated context
-model: openai-codex/gpt-6-luna:max
+description: General-purpose worker for delegated tasks, using Claude Haiku 5.5 with max thinking and an isolated context
+model: github-copilot/claude-haiku-5.5:max
 tools: read, bash, edit, write
 ---
 
