@@ -1,7 +1,7 @@
 {
   "theme": "gruvbox",
-  "defaultProvider": "github-copilot",
-  "defaultModel": "claude-opus-5.5",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "max",
   "lastChangelogVersion": "1.5.2",
   "deviceId": "84b2771a-f63f-41ff-840a-43971c6ee98d",
@@ -12,12 +12,9 @@
     "git:github.com/leocavalcante/pi-tmux"
   ],
   "enabledModels": [
-    "github-copilot/claude-haiku-5.5",
-    "github-copilot/claude-opus-5.5",
+    "openai-codex/gpt-6.2-sol",
     "openai-codex/gpt-6-luna",
-    "openai-codex/gpt-6.2-sol"
-  ],
-  "extensionChangelogVersions": {
-    "{\"source\":\"git:github.com/leocavalcante/pi-otel\",\"scope\":\"user\"}": "0.1.2"
-  }
+    "github-copilot/claude-opus-5.5",
+    "github-copilot/claude-haiku-5.5"
+  ]
 }
