@@ -180,6 +180,7 @@ The Zsh and Fish configs include Copilot CLI shortcut functions:
 - `jj` - Exit insert mode
 
 ### tmux (Prefix = `C-Space` on every host)
+- `prefix + c` - Open a window. Closing a window shifts later window numbers down, so the next new window opens at the right end.
 - `prefix + h/j/k/l` - Select pane left/down/up/right
 - `prefix + Ctrl+h/j/k/l` - Previous window (h, k) or next window (j, l)
 - `prefix + Shift+h/j/k/l` - Previous session (h, k) or next session (j, l)
