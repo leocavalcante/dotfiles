@@ -1,9 +1,9 @@
 {
   "theme": "gruvbox",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.2-sol",
-  "defaultThinkingLevel": "max",
-  "lastChangelogVersion": "1.5.2",
+  "defaultProvider": "radius",
+  "defaultModel": "balanced",
+  "defaultThinkingLevel": "medium",
+  "lastChangelogVersion": "1.6.1",
   "deviceId": "84b2771a-f63f-41ff-840a-43971c6ee98d",
   "packages": [
     "git:github.com/leocavalcante/pi-a2a",
@@ -12,9 +12,8 @@
     "git:github.com/leocavalcante/pi-tmux"
   ],
   "enabledModels": [
-    "openai-codex/gpt-6.2-sol",
-    "openai-codex/gpt-6-luna",
-    "github-copilot/claude-opus-5.5",
-    "github-copilot/claude-haiku-5.5"
+    "radius/cheap",
+    "radius/balanced",
+    "radius/precise"
   ]
 }
