@@ -11,6 +11,7 @@
     "git:github.com/leocavalcante/pi-subagents",
     "git:github.com/leocavalcante/pi-tmux"
   ],
+  "defaultTools": ["+codemode"],
   "enabledModels": [
     "radius/cheap",
     "radius/balanced",
