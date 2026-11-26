@@ -8,5 +8,6 @@ args+=(
   --bind 'j:down,k:up,J:down,K:up,q:abort'
   --bind '/:unbind(j,k,J,K,q,/)+change-prompt(/ )'
   --bind 'esc:rebind(j,k,J,K,q,/)+change-prompt(NORMAL> )'
+  --bind 'ctrl-y:print-query'
 )
 tmux set-option -g @sessionx-_built-args "$(declare -p args)"
