@@ -184,7 +184,7 @@ The Zsh and Fish configs include Copilot CLI shortcut functions:
 - `prefix + h/j/k/l` - Select pane left/down/up/right
 - `prefix + Ctrl+h/j/k/l` - Previous window (h, k) or next window (j, l)
 - `prefix + Shift+h/j/k/l` - Previous session (h, k) or next session (j, l)
-- `prefix + s` - Session picker (SessionX). Press `/` to type a name and `Ctrl+y` to submit it instead of the highlighted match. An unused name creates a session.
+- `prefix + s` - Session picker (SessionX). `j`/`J` and `k`/`K` move down and up, wrapping at the ends. Press `/` to type a name and `Ctrl+y` to submit it instead of the highlighted match. An unused name creates a session.
 - `prefix + M-j/M-k` - Resize panes
 
 ## Theme

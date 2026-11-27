@@ -4,6 +4,7 @@
 # Extend its cached fzf arguments without editing the TPM-managed plugin.
 eval "$(tmux show-option -gqv @sessionx-_built-args)"
 args+=(
+  --cycle
   --bind 'start:change-prompt(NORMAL> )'
   --bind 'j:down,k:up,J:down,K:up,q:abort'
   --bind '/:unbind(j,k,J,K,q,/)+change-prompt(/ )'
