@@ -7,7 +7,7 @@ Personal development environment with AI-powered workflows and unified Gruvbox D
 - **AI-First Development** - Deep integration with Claude Code, GitHub Copilot CLI, OpenCode, Goose, and Gemini with extensive shell wrapper functions
 - **Unified Gruvbox Dark Theme** - Consistently applied across Neovim, tmux, Kitty, Alacritty, and git-delta
 - **Performance-Optimized Shells** - Zsh and Fish with aggressive lazy-loading, caching, and startup optimizations
-- **DevOps-Focused tmux** - Status bar displays Kubernetes context, AWS profile, and git branch; 11 plugins including session persistence and fuzzy search
+- **DevOps-Focused tmux** - Status bar displays Kubernetes context, AWS profile, and git branch; plugins add session persistence, window cycling, and fuzzy search
 - **Modern Neovim Setup** - 26 plugins with LSP support for Go, PHP, Lua, TypeScript, Python, Rust, YAML, JSON, and Markdown; Git integration; Copilot; Database client
 - **Cross-Platform** - Works on macOS (Homebrew), Linux (apt), and Termux
 
@@ -45,6 +45,11 @@ stow --no-folding .
 `--no-folding` keeps directories such as `~/.config` real, and symlinks each file. A folded directory would put machine-local credentials inside this public working tree.
 
 This creates symlinks from the repository to `$HOME`. First run will auto-install Antigen plugins and Neovim plugins on first launch.
+
+With [TPM](https://github.com/tmux-plugins/tpm) installed, run
+`tmux source-file ~/.tmux.conf` and press `C-Space`, then uppercase `I` to install
+missing tmux plugins. Do this after syncing newly added plugins. Window cycling
+requires tmux 3.4 or newer.
 
 ### Configuration and tool updates
 
@@ -213,7 +218,7 @@ The Zsh and Fish configs include Copilot CLI shortcut functions:
 - `prefix + h/j/k/l` - Select pane left/down/up/right
 - `prefix + Ctrl+h/j/k/l` - Previous window (h, k) or next window (j, l)
 - `prefix + Shift+h/j/k/l` - Previous session (h, k) or next session (j, l)
-- `prefix + N` / `prefix + P` (uppercase) - Next / previous window across all sessions, wrapping at both ends. Press `N` or `P` again within one second to keep cycling without the prefix.
+- `prefix + N` / `prefix + P` (uppercase) - Next / previous window across all sessions with [tmux-cycle](https://github.com/leocavalcante/tmux-cycle). Press `N` or `P` again within one second to keep cycling without the prefix.
 - `prefix + s` - Session picker (SessionX). `j`/`J` and `k`/`K` move down and up, wrapping at the ends. Press `/` to type a name and `Ctrl+y` to submit it instead of the highlighted match. An unused name creates a session.
 - `prefix + M-j/M-k` - Resize panes
 
@@ -239,7 +244,7 @@ Theme exports available for iTerm2 (`themes/iterm2.itermcolors`), Windows Termin
 - **Stow Management** - Symlinks managed via GNU Stow (`.stow-local-ignore` excludes docs and local configs)
 - **Plugin Managers** - Antigen (Zsh), lazy.nvim (Neovim), TPM (tmux), straight.el (Emacs)
 - **LSP** - Mason for auto-install (9 servers: gopls, ts_ls, pylsp, rust_analyzer, phpactor, lua_ls, marksman, yamlls, jsonls); auto-organizes Go imports on save
-- **tmux Plugins** - 11 plugins: kubectx display, vim-tmux-navigator, extrakto, sessionx, fzf, continuum (auto-restore), open, prefix-highlight, resurrect, yank, TPM
+- **tmux Plugins** - TPM manages kubectx display, vim-tmux-navigator, extrakto, tmux.expose, SessionX, tmux-cycle, fzf, continuum (auto-restore), open, prefix-highlight, resurrect, and yank
 - **Dotfiles Public** - Repository at [github.com/leocavalcante/dotfiles](https://github.com/leocavalcante/dotfiles)
 
 ## Documentation
