@@ -5,9 +5,9 @@ size = 12
 program = "/bin/zsh"
 args = ["-l"]
 
-# macOS only: SimpleFullscreen keeps windows on the current desktop, so Cmd+` can cycle them.
+# Stay below the camera notch and keep Cmd+` cycling on the current desktop.
 [window]
-startup_mode = "SimpleFullscreen"
+startup_mode = "Maximized"
 
 # Binding arrays append across imports. Shift+Return is defined in common.toml.
 # Preserve Option+Return for Pi's follow-up queue.
