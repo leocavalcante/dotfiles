@@ -34,6 +34,9 @@ Personal development environment with AI-powered workflows and unified Gruvbox D
 - GNU Stow
 
 **Install:**
+
+On macOS, set up [local Pi settings](#macos-pi-settings) before running Stow.
+
 ```bash
 cd ~/.dotfiles
 stow --no-folding .
@@ -113,19 +116,45 @@ For local extension development, follow the checkout's README. Dotfiles
 ignores `~/.pi/agent/extensions`, including any machine-local development
 symlink.
 
-Stow links only `.pi/agent/settings.json`, `.pi/agent/themes/`, and
-`.pi/agent/agents/`; `.stow-local-ignore` skips the rest of `.pi`. Keep
-`~/.pi` and `~/.pi/agent` as real directories and use `stow --no-folding .`.
-Git's Pi allowlist includes only reviewed settings, the theme, worker
-instructions. Authentication, sessions, model caches,
-trust decisions, and private `AGENTS.md` instructions stay outside this repo.
+Stow shares the Pi theme and worker on every machine. PC, Lab, and Flip also
+link `.pi/agent/settings.json` from this repo; macOS keeps its own settings.
+`.stow-local-ignore` skips the rest of `.pi`. Keep `~/.pi` and `~/.pi/agent`
+as real directories and use `stow --no-folding .`.
+Git's Pi allowlist includes only reviewed settings, the theme, and worker
+instructions. Authentication, sessions, model caches, trust decisions, and
+private `AGENTS.md` instructions stay outside this repo.
 Review settings for secrets before committing; an allowlist does not check
 file contents.
 
 `--no-folding` does not undo an existing folded link. If `~/.pi` is a symlink
 into this repo, close Pi, remove the link, and move everything in `.pi/agent/`
 except `settings.json`, `themes/`, and `agents/` into a real `~/.pi/agent/`.
-Then run `stow --no-folding .`.
+Then run `stow --no-folding .`. On macOS, apply the exclusion below first.
+
+#### macOS Pi settings
+
+Add this exact line to the Mac's `~/.stowrc` (outside the repo):
+
+```text
+--ignore=(^|/)\.pi/agent/settings\.json$
+```
+
+If `~/.pi/agent/settings.json` already points into this repo, close other Pi
+sessions and replace that symlink with a private copy. Do this only after
+`~/.pi` and `~/.pi/agent` are real directories:
+
+```bash
+settings="$HOME/.pi/agent/settings.json"
+if [ -L "$settings" ]; then
+  tmp=$(mktemp "$HOME/.pi/agent/.settings-mac.XXXXXXXX") &&
+    cp -L "$settings" "$tmp" &&
+    mv -f "$tmp" "$settings"
+fi
+```
+
+Before running `dot` or pushing, check the tracked settings file and any
+outgoing commits for changes written through the old symlink. Keep Mac-only
+changes out of Git; edit the shared settings from PC, Lab, or Flip.
 
 ### Alacritty
 
