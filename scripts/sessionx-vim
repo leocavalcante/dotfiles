@@ -1,14 +1,22 @@
 #!/usr/bin/env bash
 
-# Vim motions for SessionX (tmux-sessionx). The plugin reads fzf options from
-# @sessionx-additional-options at launch and eval's them, so each bind value
-# must be shell-quoted. Rebuilt from the default each time, so re-sourcing
-# .tmux.conf never stacks duplicate binds.
-default_opts="--color pointer:9,spinner:92,marker:46"
-vim_opts="--cycle \
---bind 'start:change-prompt(NORMAL> )' \
---bind 'j:down,k:up,J:down,K:up,q:abort' \
---bind '/:unbind(j,k,J,K,q,/)+change-prompt(/ )' \
---bind 'esc:rebind(j,k,J,K,q,/)+change-prompt(NORMAL> )' \
---bind 'ctrl-y:print-query'"
-tmux set-option -g @sessionx-additional-options "$default_opts $vim_opts"
+# Run after TPM. SessionX's launcher reads the cached args but does not load
+# @sessionx-additional-options. Append our binds after the plugin's defaults.
+cached_args=$(tmux show-option -gqv @sessionx-_built-args) || exit
+[[ -n "$cached_args" ]] || exit 0
+eval "$cached_args" || exit
+
+navigation='j:down,k:up,J:down,K:up,q:abort'
+for arg in "${args[@]}"; do
+  [[ "$arg" == "$navigation" ]] && exit 0
+done
+
+args+=(
+  --cycle
+  --bind 'start:change-prompt(NORMAL> )'
+  --bind "$navigation"
+  --bind '/:unbind(j,k,J,K,q,/)+change-prompt(/ )'
+  --bind 'esc:rebind(j,k,J,K,q,/)+change-prompt(NORMAL> )'
+  --bind 'ctrl-y:print-query'
+)
+tmux set-option -g @sessionx-_built-args "$(declare -p args)"
