@@ -31,6 +31,32 @@ return {
                     map('n', 'gl', vim.diagnostic.open_float)
                     map('n', '[d', vim.diagnostic.goto_prev)
                     map('n', ']d', vim.diagnostic.goto_next)
+
+                    local client = vim.lsp.get_client_by_id(event.data.client_id)
+                    if client and client.name == 'rust_analyzer'
+                        and client:supports_method('textDocument/inlayHint', bufnr) then
+                        vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+                        vim.keymap.set('n', '<leader>rh', function()
+                            local filter = { bufnr = bufnr }
+                            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+                        end, { buffer = bufnr, desc = 'Toggle Rust inlay hints' })
+                    end
+                end,
+            })
+
+            vim.api.nvim_create_autocmd('BufWritePre', {
+                group = vim.api.nvim_create_augroup('RustFormatOnSave', { clear = true }),
+                pattern = '*.rs',
+                desc = 'Format Rust with rust-analyzer before saving',
+                callback = function(event)
+                    local client = vim.lsp.get_clients({
+                        bufnr = event.buf,
+                        name = 'rust_analyzer',
+                        method = 'textDocument/formatting',
+                    })[1]
+                    if client then
+                        vim.lsp.buf.format({ bufnr = event.buf, id = client.id, timeout_ms = 2000 })
+                    end
                 end,
             })
 
@@ -70,16 +96,23 @@ return {
                     'yamlls',
                     'jsonls',
                 },
-                handlers = {
-                    function(server_name)
-                        vim.lsp.enable(server_name)
-                    end,
-                },
             })
         end
     },
     {'neovim/nvim-lspconfig'},
     {'hrsh7th/cmp-nvim-lsp'},
-    {'hrsh7th/nvim-cmp'},
+    {
+        'hrsh7th/nvim-cmp',
+        config = function()
+            local cmp = require('cmp')
+            cmp.setup.filetype('rust', {
+                sources = { { name = 'nvim_lsp' } },
+                mapping = cmp.mapping.preset.insert({
+                    ['<C-x><C-o>'] = cmp.mapping.complete(),
+                    ['<C-y>'] = cmp.mapping.confirm({ select = true }),
+                }),
+            })
+        end,
+    },
     {'L3MON4D3/LuaSnip'},
 }

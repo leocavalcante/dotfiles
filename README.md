@@ -51,6 +51,30 @@ With [TPM](https://github.com/tmux-plugins/tpm) installed, run
 missing tmux plugins. Do this after syncing newly added plugins. Window cycling
 requires tmux 3.4 or newer.
 
+### Rust in Neovim
+
+Install Rust with [rustup](https://rustup.rs/) and make sure `cargo` is on
+`PATH`. From the Cargo project directory, install the components for its
+active toolchain and then open the project:
+
+```bash
+rustup component add rust-src rustfmt clippy
+nvim src/main.rs  # or a Rust file in a workspace member
+```
+
+Mason installs `rust-analyzer`; check `:Mason` if it hasn't installed yet and
+`:LspInfo` to confirm it attached. Tree-sitter installs the Rust parser on
+startup (requires a C compiler); use `:TSInstall rust` if it is missing.
+
+- Completion appears as you type. Press `Ctrl-x Ctrl-o` to open it manually
+  and `Ctrl-y` to accept a suggestion.
+- Rust buffers format with `rustfmt` on save once `rust-analyzer` attaches;
+  `<F3>` formats on demand.
+- `<leader>rh` toggles type and parameter hints. `gd`, `K`, and `<F4>` go to
+  definition, show documentation, and open code actions.
+- Use `:Crun`, `:Ctest`, or `:Cargo clippy` from a Cargo project to run, test,
+  or lint in a Neovim terminal.
+
 ### Configuration and tool updates
 
 Run `keep-it-up` in zsh to sync dotfiles, sync the private agent harness, then
