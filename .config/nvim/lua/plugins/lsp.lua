@@ -83,6 +83,16 @@ return {
                 end,
             })
 
+            -- Report Clippy lints through the existing Rust LSP on save.
+            vim.lsp.config('rust_analyzer', {
+                settings = {
+                    ['rust-analyzer'] = {
+                        checkOnSave = true,
+                        check = { command = 'clippy' },
+                    },
+                },
+            })
+
             require('mason').setup({})
             require('mason-lspconfig').setup({
                 ensure_installed = {

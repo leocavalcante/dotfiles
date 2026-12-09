@@ -72,8 +72,12 @@ startup (requires a C compiler); use `:TSInstall rust` if it is missing.
   `<F3>` formats on demand.
 - `<leader>rh` toggles type and parameter hints. `gd`, `K`, and `<F4>` go to
   definition, show documentation, and open code actions.
-- Use `:Crun`, `:Ctest`, or `:Cargo clippy` from a Cargo project to run, test,
-  or lint in a Neovim terminal.
+- `rust-analyzer` runs `cargo clippy` on save instead of `cargo check`, so
+  Clippy lints and compiler errors appear together in Neovim diagnostics.
+  Use `gl` to read a diagnostic and `<F4>` for available fixes. If linting
+  doesn't run, check `cargo clippy --version` from the project directory.
+- Use `:Crun`, `:Ctest`, or `:Cargo clippy` to run, test, or lint manually
+  in a Neovim terminal.
 
 ### Configuration and tool updates
 
