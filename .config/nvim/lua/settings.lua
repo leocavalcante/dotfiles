@@ -28,6 +28,8 @@ vim.opt.cursorline = true
 vim.opt.expandtab = true
 -- vim.opt.guicursor = ""
 vim.opt.ignorecase = true
+-- Keep hyphens as word boundaries, so `ciw` on `gpt-6-sol` changes only `sol`.
+vim.opt.iskeyword:remove('-')
 vim.opt.mouse = 'a'
 vim.opt.number = true
 vim.opt.relativenumber = true
