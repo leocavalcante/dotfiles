@@ -44,12 +44,9 @@ stow --no-folding .
 
 `--no-folding` keeps directories such as `~/.config` real, and symlinks each file. A folded directory would put machine-local credentials inside this public working tree.
 
-This creates symlinks from the repository to `$HOME`. First run will auto-install Antigen plugins and Neovim plugins on first launch.
+This creates symlinks from the repository to `$HOME`. First run will auto-install Antigen and Neovim plugins on first launch.
 
-With [TPM](https://github.com/tmux-plugins/tpm) installed, run
-`tmux source-file ~/.tmux.conf` and press `C-Space`, then uppercase `I` to install
-missing tmux plugins. Do this after syncing newly added plugins. Window cycling
-requires tmux 3.4 or newer.
+tmux uses native configuration only; reload it with `tmux source-file ~/.tmux.conf`.
 
 ### Rust in Neovim
 
@@ -270,9 +267,9 @@ Theme exports available for iTerm2 (`themes/iterm2.itermcolors`), Windows Termin
 ## Architecture
 
 - **Stow Management** - Symlinks managed via GNU Stow (`.stow-local-ignore` excludes docs and local configs)
-- **Plugin Managers** - Antigen (Zsh), lazy.nvim (Neovim), TPM (tmux), straight.el (Emacs)
+- **Plugin Managers** - Antigen (Zsh), lazy.nvim (Neovim), straight.el (Emacs)
 - **LSP** - Mason for auto-install (9 servers: gopls, ts_ls, pylsp, rust_analyzer, phpactor, lua_ls, marksman, yamlls, jsonls); auto-organizes Go imports on save
-- **tmux Plugins** - TPM manages kubectx display, vim-tmux-navigator, extrakto, tmux.expose, SessionX, tmux-cycle, fzf, continuum (auto-restore), open, prefix-highlight, resurrect, and yank
+- **tmux** - Native configuration with no plugins
 - **Dotfiles Public** - Repository at [github.com/leocavalcante/dotfiles](https://github.com/leocavalcante/dotfiles)
 
 ## Documentation
