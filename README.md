@@ -8,7 +8,7 @@ Personal development environment with AI-powered workflows and unified Gruvbox D
 - **Unified Gruvbox Dark Theme** - Consistently applied across Neovim, tmux, Kitty, Alacritty, and git-delta
 - **Performance-Optimized Shells** - Zsh and Fish with aggressive lazy-loading, caching, and startup optimizations
 - **DevOps-Focused tmux** - Status bar displays Kubernetes context, AWS profile, and git branch; plugins add session persistence, window cycling, and fuzzy search
-- **Modern Neovim Setup** - 26 plugins with LSP support for Go, PHP, Lua, TypeScript, Python, Rust, YAML, JSON, and Markdown; Git integration; Copilot; Database client
+- **Modern Neovim Setup** - 25 plugins with LSP support for Go, PHP, Lua, TypeScript, Python, Rust, YAML, JSON, and Markdown; Git integration; Copilot; Database client
 - **Cross-Platform** - Works on macOS (Homebrew), Linux (apt), and Termux
 
 ## What's Included
