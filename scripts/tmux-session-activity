@@ -1,0 +1,38 @@
+#!/bin/sh
+active_session=${1:-}
+sessions=$(tmux list-sessions -F '#{session_id}:#{session_name}') || {
+	printf ' #[fg=#fb4934]? tmux#[default]'
+	exit 1
+}
+
+first=1
+while IFS= read -r session; do
+	[ -n "$session" ] || continue
+	session_id=${session%%:*}
+	session_name=${session#*:}
+	if panes=$(tmux list-panes -s -t "$session_id" -F '#{pane_id}'); then
+		activity=$(
+			while IFS= read -r pane; do
+				tmux show-options -pq -t "$pane" 2>/dev/null
+			done <<EOF
+$panes
+EOF
+		)
+		if printf '%s\n' "$activity" | grep -Eq '^@copilot_busy_[A-Za-z0-9_-]+ 1$'; then
+			state='#[fg=#fabd2f]●#[default] '
+		else
+			state=
+		fi
+	else
+		state='#[fg=#fb4934]?#[default] '
+	fi
+
+	session_name=$(printf '%s' "$session_name" | sed 's/#/##/g')
+	name_style=
+	[ "$session_id" = "$active_session" ] && name_style='#[fg=#83a598,bold]'
+	[ "$first" -eq 1 ] || printf '  '
+	printf '%s%s%s#[default]' "$state" "$name_style" "$session_name"
+	first=0
+done <<EOF
+$sessions
+EOF
