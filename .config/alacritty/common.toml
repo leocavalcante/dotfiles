@@ -1,3 +1,8 @@
+[general]
+# alacritty/alacritty-theme @ 52d05307d64d988e16678f98f876b54592c2777f
+# Relative so Windows Alacritty resolves it through its \\wsl.localhost import of this file.
+import = ["themes/solarized_dark.toml"]
+
 [font]
 normal = { family = "JetBrainsMono Nerd Font Mono", style = "Regular" }
 
@@ -11,37 +16,14 @@ opacity = 1
 blur = true
 startup_mode = "Fullscreen"
 
-[colors.primary]
-background = "#282828"
-foreground = "#ebdbb2"
-
+# The imported Solarized palette omits cursor and selection colors.
 [colors.cursor]
-text = "#282828"
-cursor = "#ebdbb2"
+text = "#002b36"
+cursor = "#93a1a1"
 
 [colors.selection]
-text = "#ebdbb2"
-background = "#504945"
-
-[colors.normal]
-black   = "#282828"
-red     = "#cc241d"
-green   = "#98971a"
-yellow  = "#d79921"
-blue    = "#458588"
-magenta = "#b16286"
-cyan    = "#689d6a"
-white   = "#a89984"
-
-[colors.bright]
-black   = "#928374"
-red     = "#fb4934"
-green   = "#b8bb26"
-yellow  = "#fabd2f"
-blue    = "#83a598"
-magenta = "#d3869b"
-cyan    = "#8ec07c"
-white   = "#ebdbb2"
+text = "CellForeground"
+background = "#073642"
 
 [[keyboard.bindings]]
 key = "Return"

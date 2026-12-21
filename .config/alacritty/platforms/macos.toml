@@ -1,19 +1,6 @@
-[general]
-# alacritty/alacritty-theme @ 52d05307d64d988e16678f98f876b54592c2777f
-import = ["~/.config/alacritty/themes/solarized_dark.toml"]
-
 [font]
 normal = { family = "JetBrains Mono", style = "Regular" }
 size = 13
-
-# The imported Solarized palette omits cursor and selection colors.
-[colors.cursor]
-text = "#002b36"
-cursor = "#93a1a1"
-
-[colors.selection]
-text = "CellForeground"
-background = "#073642"
 
 [terminal.shell]
 program = "/bin/zsh"
