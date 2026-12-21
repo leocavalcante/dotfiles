@@ -44,6 +44,9 @@ vim.opt.tabstop = 4
 vim.opt.termguicolors = true
 vim.opt.undofile = true
 
+-- Load Gruvbox Dark colorscheme
+require("colors.gruvbox-dark").setup()
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "yaml",
   callback = function()
