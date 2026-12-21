@@ -1,5 +1,66 @@
 #!/bin/sh
 active_session=${1:-}
+copilot_state=${COPILOT_HOME:-$HOME/.copilot}/session-state
+
+copilot_indicator() {
+	activity=$(
+		while IFS= read -r pane; do
+			tmux show-options -pq -t "$pane" 2>/dev/null
+		done <<EOF
+$1
+EOF
+	)
+	busy=$(printf '%s\n' "$activity" | sed -n 's/^@copilot_busy_\([A-Za-z0-9_-]*\) 1$/\1/p')
+	state=
+	for copilot_session in $busy; do
+		case $(copilot_turn_state "$copilot_session") in
+			waiting)
+				state='#[fg=#fb4934]●#[default] '
+				break
+				;;
+			busy) state='#[fg=#fabd2f]●#[default] ' ;;
+		esac
+	done
+	printf '%s' "$state"
+}
+
+# A Copilot turn waits for input while a permission prompt or ask_user form is
+# still open. Esc writes an abort event that no hook reports, so read the
+# session's event log for the current turn. Prints busy, waiting or idle.
+copilot_turn_state() {
+	events=$copilot_state/$1/events.jsonl
+	[ -r "$events" ] || { echo busy; return; }
+	tac -- "$events" |
+		sed '/^{"type":"user\.message"/q' |
+		grep -E '^\{"type":"(permission\.(requested|completed)|tool\.execution_(start|complete)|abort)"' |
+		tac |
+		jq -nRr '
+			reduce (inputs | fromjson?) as $e ({open: {}, aborted: false};
+				if $e.type == "abort" then {open: {}, aborted: true}
+				elif $e.type == "permission.requested" then .open["p" + $e.data.requestId] = 1
+				elif $e.type == "permission.completed" then del(.open["p" + $e.data.requestId])
+				elif $e.type == "tool.execution_start" and $e.data.toolName == "ask_user" then .open["t" + $e.data.toolCallId] = 1
+				elif $e.type == "tool.execution_complete" then del(.open["t" + $e.data.toolCallId])
+				else . end) |
+			if .aborted then "idle" elif (.open | length) > 0 then "waiting" else "busy" end
+		' 2>/dev/null || echo busy
+}
+
+if [ "${1:-}" = window ]; then
+	window_id=${2:-}
+	case $window_id in
+		@*[!0-9]*|'') exit 1 ;;
+		@*) ;;
+		*) exit 1 ;;
+	esac
+	panes=$(tmux list-panes -t "$window_id" -F '#{pane_id}') || {
+		printf ' #[fg=#fb4934]?#[default] '
+		exit 0
+	}
+	copilot_indicator "$panes"
+	exit
+fi
+
 sessions=$(tmux list-sessions -F '#{session_id}:#{session_name}') || {
 	printf ' #[fg=#fb4934]? tmux#[default]'
 	exit 1
@@ -11,18 +72,7 @@ while IFS= read -r session; do
 	session_id=${session%%:*}
 	session_name=${session#*:}
 	if panes=$(tmux list-panes -s -t "$session_id" -F '#{pane_id}'); then
-		activity=$(
-			while IFS= read -r pane; do
-				tmux show-options -pq -t "$pane" 2>/dev/null
-			done <<EOF
-$panes
-EOF
-		)
-		if printf '%s\n' "$activity" | grep -Eq '^@copilot_busy_[A-Za-z0-9_-]+ 1$'; then
-			state='#[fg=#fabd2f]●#[default] '
-		else
-			state=
-		fi
+		state=$(copilot_indicator "$panes")
 	else
 		state='#[fg=#fb4934]?#[default] '
 	fi
