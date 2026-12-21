@@ -1,6 +1,9 @@
 #!/bin/sh
 active_session=${1:-}
 copilot_state=${COPILOT_HOME:-$HOME/.copilot}/session-state
+read -r waiting_color busy_color active_color <<EOF
+${TMUX_ACTIVITY_PALETTE:-#fb4934 #fabd2f #83a598}
+EOF
 
 copilot_indicator() {
 	activity=$(
@@ -15,10 +18,10 @@ EOF
 	for copilot_session in $busy; do
 		case $(copilot_turn_state "$copilot_session") in
 			waiting)
-				state='#[fg=#fb4934]●#[default] '
+				state="#[fg=$waiting_color]●#[default] "
 				break
 				;;
-			busy) state='#[fg=#fabd2f]●#[default] ' ;;
+			busy) state="#[fg=$busy_color]●#[default] " ;;
 		esac
 	done
 	printf '%s' "$state"
@@ -54,7 +57,7 @@ if [ "${1:-}" = window ]; then
 		*) exit 1 ;;
 	esac
 	panes=$(tmux list-panes -t "$window_id" -F '#{pane_id}') || {
-		printf ' #[fg=#fb4934]?#[default] '
+		printf ' #[fg=%s]?#[default] ' "$waiting_color"
 		exit 0
 	}
 	copilot_indicator "$panes"
@@ -62,7 +65,7 @@ if [ "${1:-}" = window ]; then
 fi
 
 sessions=$(tmux list-sessions -F '#{session_id}:#{session_name}') || {
-	printf ' #[fg=#fb4934]? tmux#[default]'
+	printf ' #[fg=%s]? tmux#[default]' "$waiting_color"
 	exit 1
 }
 
@@ -74,12 +77,12 @@ while IFS= read -r session; do
 	if panes=$(tmux list-panes -s -t "$session_id" -F '#{pane_id}'); then
 		state=$(copilot_indicator "$panes")
 	else
-		state='#[fg=#fb4934]?#[default] '
+		state="#[fg=$waiting_color]?#[default] "
 	fi
 
 	session_name=$(printf '%s' "$session_name" | sed 's/#/##/g')
 	name_style=
-	[ "$session_id" = "$active_session" ] && name_style='#[fg=#83a598,bold]'
+	[ "$session_id" = "$active_session" ] && name_style="#[fg=$active_color,bold]"
 	[ "$first" -eq 1 ] || printf '  '
 	printf '%s%s%s#[default]' "$state" "$name_style" "$session_name"
 	first=0
