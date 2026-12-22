@@ -187,6 +187,14 @@ composer() {
 # Starship is initialized after zsh-vi-mode via zvm_after_init_commands
 # to avoid recursive zle-keymap-select conflicts.
 if (( $+commands[starship] )); then
+  # Starship probes Git's config on each repo prompt; bypass Apple's slow shim.
+  if [[ "$OSTYPE" == darwin* && "${commands[git]}" == /usr/bin/git ]]; then
+    if _starship_developer_dir=$(/usr/bin/xcode-select -p 2>/dev/null); then
+      _starship_git_core="$_starship_developer_dir/usr/libexec/git-core"
+      [[ -x "$_starship_git_core/git" ]] && path=("$_starship_git_core" $path)
+    fi
+    unset _starship_developer_dir _starship_git_core
+  fi
   unset STARSHIP_PROMPT_HOST
   if [[ -n "$SSH_CONNECTION" ]]; then
     export STARSHIP_PROMPT_HOST="${HOST%%.*}"

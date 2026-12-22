@@ -49,7 +49,17 @@ if status is-interactive
 
     # Starship prompt
     if command -q starship
-        starship init fish | source
+        # Starship probes Git's config on each repo prompt; bypass Apple's slow shim.
+        if test -x /usr/bin/xcode-select
+            set -l git_path (command -s git)
+            if test "$git_path" = /usr/bin/git; and set -l developer_dir (/usr/bin/xcode-select -p 2>/dev/null)
+                set -l git_core "$developer_dir/usr/libexec/git-core"
+                if test -x "$git_core/git"
+                    fish_add_path --path --prepend "$git_core"
+                end
+            end
+        end
+        starship init fish --print-full-init | source
     end
 
     # Zoxide (z and zi commands)
