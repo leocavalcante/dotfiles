@@ -39,8 +39,8 @@ alias lg lazygit
 alias k kubectl
 alias ktx kubectx
 alias kns kubens
-# glow does not expand ~ or $HOME in glow.yml, so pass the Solarized style here.
-alias glow "glow --style ~/.config/glow/solarized-dark.json"
+# glow does not expand ~ or $HOME in glow.yml, so pass the GitHub Dark style here.
+alias glow "glow --style ~/.config/glow/github-dark.json"
 
 # ─── Interactive Shell Setup ───
 if status is-interactive

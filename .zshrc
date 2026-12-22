@@ -34,8 +34,8 @@ path=(
 # ─── Aliases ───
 alias cl="clear"
 alias gd="git diff-all"
-# glow does not expand ~ or $HOME in glow.yml, so pass the Solarized style here.
-alias glow="glow --style ~/.config/glow/solarized-dark.json"
+# glow does not expand ~ or $HOME in glow.yml, so pass the GitHub Dark style here.
+alias glow="glow --style ~/.config/glow/github-dark.json"
 alias k="kubectl"
 # K9s under tmux-256color paints #282828 as 256-color #262626. TERM=xterm-256color
 # keeps truecolor, so its background matches Alacritty.
