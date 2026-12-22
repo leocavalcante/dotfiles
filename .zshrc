@@ -11,7 +11,9 @@ export GIT_EDITOR="$EDITOR"
 export KUBE_EDITOR="$EDITOR"
 export SUDO_EDITOR="$EDITOR"
 export XDG_CONFIG_HOME="$HOME/.config/"
-export GPG_TTY=$(tty)
+if [[ -n "$TTY" ]]; then
+  export GPG_TTY="$TTY"
+fi
 
 # PHP
 export COMPOSER_PATH="$HOME/.config/composer"
@@ -185,6 +187,11 @@ composer() {
 # Starship is initialized after zsh-vi-mode via zvm_after_init_commands
 # to avoid recursive zle-keymap-select conflicts.
 if (( $+commands[starship] )); then
+  unset STARSHIP_PROMPT_HOST
+  if [[ -n "$SSH_CONNECTION" ]]; then
+    export STARSHIP_PROMPT_HOST="${HOST%%.*}"
+    [[ "$STARSHIP_PROMPT_HOST" == ubuntu ]] && STARSHIP_PROMPT_HOST=homelab
+  fi
   zvm_after_init_commands+=('eval "$(starship init zsh)"')
 fi
 

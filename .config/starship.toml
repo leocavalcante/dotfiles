@@ -2,8 +2,8 @@
 
 command_timeout = 3000
 
-# 1.19 has no hostname aliases. Keep the SSH-only hostname, and show ubuntu as homelab.
-format = "${custom.host}$all"
+# Zsh provides the SSH hostname and applies its alias without spawning a shell per prompt.
+format = "${env_var.host}$all"
 
 # GitHub Dark Default palette
 palette = "gruvbox_dark"
@@ -33,20 +33,9 @@ disabled = true
 [hostname]
 disabled = true
 
-[custom.host]
-description = "Hostname, with ubuntu shown as homelab"
-shell = ["sh"]
-when = '[ -n "$SSH_CONNECTION" ]'
-command = """
-host=$(hostname)
-host=${host%%.*}
-if [ "$host" = ubuntu ]; then
-  printf homelab
-else
-  printf '%s' "$host"
-fi
-"""
-format = "[🌐 $output]($style) in "
+[env_var.host]
+variable = "STARSHIP_PROMPT_HOST"
+format = "[🌐 $env_value]($style) in "
 style = "green dimmed bold"
 
 [kubernetes]
