@@ -25,6 +25,15 @@ For Alacritty, select the platform configuration:
 ln -sfn platforms/macos.toml ~/.dotfiles/.config/alacritty/platform.toml
 ```
 
+For tmux plugins, clone TPM once:
+
+```sh
+git clone https://github.com/tmux-plugins/tpm.git ~/.tmux/plugins/tpm
+```
+
+Start tmux (or reload with `tmux source-file ~/.tmux.conf`), then press `Ctrl-Space`
+followed by `Shift-I` to install the configured plugins.
+
 ## Update
 
 ```sh
