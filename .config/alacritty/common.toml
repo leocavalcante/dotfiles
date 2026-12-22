@@ -1,6 +1,6 @@
 [general]
 # Relative so Windows Alacritty resolves it through its \\wsl.localhost import of this file.
-import = ["themes/gruvbox_material_hard_dark.toml"]
+import = ["themes/github_dark.toml"]
 
 [font]
 normal = { family = "JetBrainsMono Nerd Font Mono", style = "Regular" }
