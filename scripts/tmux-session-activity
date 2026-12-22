@@ -2,7 +2,7 @@
 active_session=${1:-}
 copilot_state=${COPILOT_HOME:-$HOME/.copilot}/session-state
 read -r waiting_color busy_color active_color <<EOF
-${TMUX_ACTIVITY_PALETTE:-#fb4934 #fabd2f #83a598}
+${TMUX_ACTIVITY_PALETTE:-#ea6962 #d8a657 #7daea3}
 EOF
 
 copilot_indicator() {
