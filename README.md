@@ -31,6 +31,17 @@ In Zsh, `dot` syncs this repository and applies Stow links. `keep-it-up` also sy
 
 These commands commit and push local changes; review them first.
 
+## Copilot CLI theme
+
+After installing or updating Copilot CLI, apply its built-in GitHub theme:
+
+```sh
+sh ~/.dotfiles/scripts/apply-copilot-theme
+```
+
+This preserves other machine-local Copilot settings. The CLI calls the theme
+`github`; it does not offer a separate `github-dark` setting.
+
 ## License
 
 MIT

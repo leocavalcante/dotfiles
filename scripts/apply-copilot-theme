@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+# Use the CLI to preserve private settings that Stow must not manage.
+copilot config theme github
+copilot config transparentBackground false
