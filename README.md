@@ -27,9 +27,10 @@ ln -sfn platforms/macos.toml ~/.dotfiles/.config/alacritty/platform.toml
 
 ## Update
 
-In Zsh, `dot` syncs this repository and applies Stow links. `keep-it-up` also syncs the private agent harness and updates Pi.
-
-These commands commit and push local changes; review them first.
+```sh
+cd ~/.dotfiles
+git pull --ff-only && stow --no-folding --restow .
+```
 
 ## Copilot CLI theme
 
