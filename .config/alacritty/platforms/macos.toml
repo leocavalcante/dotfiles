@@ -17,6 +17,18 @@ key = "Return"
 mods = "Alt"
 chars = "\u001b[13;3u"
 
+# Send Option+H/L as Meta for tmux's M-h/M-l pane resizing, without making
+# Option behave as Alt globally.
+[[keyboard.bindings]]
+key = "H"
+mods = "Alt"
+chars = "\u001bh"
+
+[[keyboard.bindings]]
+key = "L"
+mods = "Alt"
+chars = "\u001bl"
+
 # Imports replace a whole array, so this block repeats the shared hint fields.
 [[hints.enabled]]
 command = "open"
