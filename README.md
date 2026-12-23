@@ -41,6 +41,16 @@ cd ~/.dotfiles
 git pull --ff-only && stow --no-folding --restow .
 ```
 
+## Termux theme
+
+On Termux, back up any existing `~/.termux/colors.properties`, then apply GitHub Dark:
+
+```sh
+mkdir -p ~/.termux
+cp ~/.dotfiles/themes/github-dark/termux-colors.properties ~/.termux/colors.properties
+termux-reload-settings
+```
+
 ## Copilot CLI theme
 
 After installing or updating Copilot CLI, apply its built-in GitHub theme:
