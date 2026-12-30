@@ -30,6 +30,8 @@ path=(
   "$HOME/.bun/bin"
   $path
 )
+# rustup proxies must win over ~/.local/bin (which pins rustc/cargo to 1.79.0)
+path=("$HOME/.cargo/bin" ${path:#"$HOME/.cargo/bin"})
 
 # ─── Aliases ───
 alias cl="clear"
